@@ -156,14 +156,12 @@
   gap: 8px;
   padding: 6px 8px 6px 10px;
   border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 0.86);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgb(15 23 42 / 0.08);
+  background: rgb(255 255 255 / 0.94);
+  border: 1px solid rgb(15 23 42 / 0.09);
   box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 0.95),
-    inset 0 -1px 1px rgb(15 23 42 / 0.05),
-    0 8px 24px -10px rgb(15 23 42 / 0.12),
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 1px rgb(15 23 42 / 0.04),
+    0 8px 24px -10px rgb(15 23 42 / 0.14),
     0 1px 3px rgb(15 23 42 / 0.05);
   contain: layout style paint;
 }
@@ -463,6 +461,226 @@
   position: absolute;
   inset: 0;
   z-index: 1;
+}
+
+/* Lightweight CSS 3D + Spring Physics Lanyard */
+.lanyard-2d {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  perspective: 900px;
+  user-select: none;
+  overflow: hidden;
+}
+
+.lanyard-strap-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.strap-back {
+  fill: none;
+  stroke: #004699;
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.strap-front {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.lanyard-card-wrap {
+  position: relative;
+  margin-top: 112px;
+  width: 244px;
+  transform-origin: 50% 0%;
+  will-change: transform;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lanyard-card-wrap:active {
+  cursor: grabbing;
+}
+
+.lanyard-clip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -10px;
+  position: relative;
+  z-index: 2;
+}
+
+.lanyard-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 4px solid #cbd5e1;
+  box-shadow: inset 0 1px 2px rgb(15 23 42 / 0.2);
+}
+
+.lanyard-clasp {
+  width: 28px;
+  height: 20px;
+  margin-top: -5px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+  border: 1px solid rgb(15 23 42 / 0.18);
+}
+
+.id-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgb(15 23 42 / 0.1);
+  box-shadow:
+    0 20px 40px -16px rgb(15 23 42 / 0.24),
+    0 4px 12px -4px rgb(15 23 42 / 0.1);
+}
+
+.id-card-top {
+  background: var(--accent);
+  color: #ffffff;
+  padding: 10px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.id-slot {
+  align-self: center;
+  width: 44px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.35);
+}
+
+.id-card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono-main), monospace;
+  font-size: 11px;
+}
+
+.id-card-body {
+  padding: 14px 14px 10px;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.id-photo-wrap {
+  width: 112px;
+  aspect-ratio: 5 / 6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+
+.id-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.id-fields {
+  display: grid;
+  gap: 7px;
+}
+
+.id-fields dt {
+  font-family: var(--font-mono-main), monospace;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.id-fields dd {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.id-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono-main), monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--positive);
+}
+
+.id-ready-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--positive);
+}
+
+.id-card-name {
+  padding: 2px 14px 10px;
+}
+
+.id-full-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.id-major {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.id-card-footer {
+  margin: 0 14px 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.id-barcode {
+  height: 22px;
+  width: 96px;
+  background: repeating-linear-gradient(
+    90deg,
+    #0f172a 0 2px,
+    transparent 2px 4px,
+    #0f172a 4px 5px,
+    transparent 5px 8px,
+    #0f172a 8px 11px,
+    transparent 11px 13px
+  );
+}
+
+.id-loc {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-mono-main), monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  line-height: 1.35;
 }
 
 .lanyard-hint {
@@ -1800,7 +2018,12 @@
   }
 
   .hero-lanyard-stage {
-    height: 380px;
+    height: 440px;
+  }
+
+  .lanyard-card-wrap {
+    margin-top: 68px;
+    width: 228px;
   }
 
   .hero-title {
