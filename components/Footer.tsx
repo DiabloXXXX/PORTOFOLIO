@@ -43,14 +43,14 @@ export function Footer() {
             {wibTime ? ` · ${wibTime} WIB` : ""}
           </p>
           <h2 className="contact-title">
-            Punya posisi yang tepat? <em>Mari mulai percakapan.</em>
+            Sedang mencari kandidat untuk tim Anda? <em>Hubungi saya langsung.</em>
           </h2>
           <p className="contact-location">
             <MapPin size={15} strokeWidth={1.75} aria-hidden="true" /> Cibinong, Kabupaten Bogor, Jawa Barat
           </p>
           <div className="contact-actions">
             <a href={`mailto:${EMAIL}`} className="btn btn-primary">
-              <Mail size={16} strokeWidth={1.75} aria-hidden="true" /> Tulis Email
+              <Mail size={16} strokeWidth={1.75} aria-hidden="true" /> Kirim Email
             </a>
             <button type="button" onClick={copyEmail} className="btn btn-secondary">
               {copied ? <Check size={16} strokeWidth={1.75} aria-hidden="true" /> : <Copy size={16} strokeWidth={1.75} aria-hidden="true" />}

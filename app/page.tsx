@@ -30,20 +30,21 @@ export default function Home() {
             </h1>
 
             <p className="hero-lead">
-              Mengubah data mentah, kueri relasional, dan informasi korporat menjadi keputusan yang mudah dibaca.
+              Lulusan baru Teknik Informatika Universitas Gunadarma (IPK 3,63/4,00) dengan fokus di Data Science, SQL,
+              dan penyusunan laporan visual.
             </p>
             <p className="hero-sub">
-              Lulusan baru S1 Teknik Informatika Universitas Gunadarma (IPK 3,63/4,00) — bersertifikasi BNSP Data
-              Science, terlatih SQL Server &amp; Oracle Intermediate, berpengalaman merangkum 450 responden riset,
-              menjaga operasional 110+ kegiatan kampus, hingga menata Sustainability &amp; Annual Report.
+              Pegang sertifikasi BNSP Data Science dan terlatih SQL Server serta Oracle tingkat Intermediate. Pernah
+              merekap riset 450 mahasiswa, menangani teknis 110+ kegiatan kampus, dan menyusun Sustainability &amp;
+              Annual Report saat magang di PT Surveyor Indonesia.
             </p>
 
             <div className="hero-cta">
               <a href="#projects" className="btn btn-primary">
-                Jelajahi Karya <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                Lihat Proyek <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
               <a href="/CV-Yugi-Indra-Prakasa-ATS.pdf" download className="btn btn-secondary">
-                <Download size={16} strokeWidth={1.75} aria-hidden="true" /> Simpan CV (PDF)
+                <Download size={16} strokeWidth={1.75} aria-hidden="true" /> Unduh CV (PDF)
               </a>
             </div>
           </div>
@@ -65,12 +66,12 @@ export default function Home() {
         {/* Interactive Recruiter Lens + Visual Certification Progression & Key Figures */}
         <RecruiterLens />
 
-        {/* 01 · Akar Akademik & Arah Peran */}
+        {/* 01 · Pendidikan & Target Peran */}
         <section id="about" className="section">
           <div className="section-bar">
             <div className="section-title-group">
               <span className="section-index">01</span>
-              <h2 className="section-title">Akar Akademik &amp; <em>Arah Peran</em></h2>
+              <h2 className="section-title">Pendidikan &amp; <em>Target Peran</em></h2>
             </div>
           </div>
 
@@ -78,8 +79,8 @@ export default function Home() {
             <div className="editorial-side">
               <h3 className="editorial-subtitle">Posisi yang Dituju</h3>
               <p className="editorial-copy">
-                Siap bergabung segera untuk posisi Entry-Level, Junior, atau Intern — membawa kombinasi analitik data,
-                ketelitian basis data, dan komunikasi visual yang jernih.
+                Terbuka untuk posisi Entry-Level, Junior, atau Intern yang berkaitan dengan data, basis data, dukungan
+                IT, atau pengembangan web. Siap bergabung segera.
               </p>
               <ul className="inline-roles">
                 <li>Data Analyst</li>
@@ -121,12 +122,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 02 · Jejak Kerja & Lapangan */}
+        {/* 02 · Pengalaman Kerja & Organisasi */}
         <section id="experience" className="section">
           <div className="section-bar">
             <div className="section-title-group">
               <span className="section-index">02</span>
-              <h2 className="section-title">Jejak Kerja &amp; <em>Lapangan</em></h2>
+              <h2 className="section-title">Pengalaman <em>Kerja</em></h2>
             </div>
           </div>
 
@@ -147,7 +148,7 @@ export default function Home() {
             ))}
           </div>
 
-          <h3 className="subsection-heading">Di Balik Layar Organisasi</h3>
+          <h3 className="subsection-heading">Organisasi</h3>
           <div className="org-columns">
             {organizations.map((org) => (
               <article key={org.title} className="org-item">

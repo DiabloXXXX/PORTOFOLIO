@@ -29,7 +29,7 @@ export function SkillsProof() {
       <div className="section-bar">
         <div className="section-title-group">
           <span className="section-index">04</span>
-          <h2 className="section-title">Perangkat Keahlian &amp; <em>Bukti</em></h2>
+          <h2 className="section-title">Keahlian &amp; <em>Sertifikasi</em></h2>
         </div>
 
         <p className="proof-hint">

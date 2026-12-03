@@ -38,7 +38,7 @@ export function ProjectsSection() {
       <div className="section-bar">
         <div className="section-title-group">
           <span className="section-index">03</span>
-          <h2 className="section-title">Karya &amp; <em>Studi Kasus</em></h2>
+          <h2 className="section-title">Proyek &amp; <em>Studi Kasus</em></h2>
         </div>
 
         <div className="filter-group" role="tablist" aria-label="Filter kategori proyek">

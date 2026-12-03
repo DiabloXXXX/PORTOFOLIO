@@ -18,45 +18,45 @@ const LENSES: LensItem[] = [
   {
     key: "all",
     label: "Ringkasan",
-    headline: "Dari baris kueri hingga halaman laporan — semuanya bertumpu pada fakta.",
+    headline: "Pengalaman dari pengolahan data, basis data SQL, sampai laporan korporat.",
     summary:
-      "Menggabungkan fondasi Data Science (BNSP), SQL Server & Oracle Intermediate, pengembangan web PHP/MySQL, dukungan teknis 110+ kegiatan kampus, dan tata letak laporan korporat visual.",
+      "Lulusan baru S1 Teknik Informatika dengan sertifikasi BNSP Data Science, pelatihan SQL Server & Oracle Intermediate, pengembangan web PHP/MySQL, dukungan teknis 110+ kegiatan kampus, dan magang desain laporan korporat.",
     proof: ["IPK 3,63 / 4,00", "BNSP Data Science", "SQL & Oracle Intermediate", "PT Surveyor Indonesia"],
     mailSubject: "Peluang Entry-Level / Junior — Yugi Indra Prakasa",
   },
   {
     key: "data",
     label: "Data & SQL",
-    headline: "Enam tahap data science, kueri terukur, dan 450 responden tervalidasi.",
+    headline: "Python, SQL Server & Oracle Intermediate, plus pengolahan data 450 responden.",
     summary:
-      "Tersertifikasi BNSP Data Science (First & Second Case) dengan Python, Pandas, dan NumPy; terlatih SQL Server & Oracle Intermediate (normalisasi, indexing, stored procedure, optimasi kueri); serta merangkum analisis deskriptif 450 mahasiswa FTI.",
+      "Lulus uji kompetensi BNSP Data Science (First & Second Case) dengan Python, Pandas, dan NumPy. Terlatih SQL Server & Oracle Intermediate (normalisasi, indexing, stored procedure, optimasi kueri) dan menyusun analisis deskriptif untuk 450 responden mahasiswa FTI.",
     proof: ["Python · Pandas · NumPy", "SQL Server & Oracle Int", "450 Responden GoRiset", "BNSP 1st & 2nd Case"],
     mailSubject: "Peluang Data Analyst / SQL — Yugi Indra Prakasa",
   },
   {
     key: "web",
     label: "Web Dev",
-    headline: "Struktur basis data rapi yang langsung bekerja di tangan pengguna.",
+    headline: "Membangun aplikasi web dan basis data relasional dengan PHP, MySQL, dan JavaScript.",
     summary:
-      "Merancang arsitektur tabel tamu, reservasi kamar, transaksi, dashboard staf, dan pelaporan operasional pada proyek Hotel Senang Hati (PHP & MySQL), didukung pelatihan JavaScript & Desktop Programming Fundamental.",
+      "Merancang struktur tabel tamu, reservasi kamar, transaksi, dashboard staf, dan pelaporan operasional pada proyek Hotel Senang Hati (PHP & MySQL), ditambah pelatihan JavaScript dan Desktop Programming Fundamental.",
     proof: ["PHP · MySQL", "JavaScript · HTML · CSS", "Hotel Senang Hati", "Fundamental DBMS"],
     mailSubject: "Peluang Junior Web Developer — Yugi Indra Prakasa",
   },
   {
     key: "support",
     label: "IT Support",
-    headline: "Tenang di lapangan: 110+ acara berjalan, 25+ aset IT tercatat rapi.",
+    headline: "Menangani setup, troubleshooting 10+ perangkat, dan 25+ inventaris IT di 110+ acara.",
     summary:
-      "Setahun menjaga kesiapan perangkat (setup, instalasi, troubleshooting) untuk lebih dari 110 kegiatan Universitas Gunadarma, menangani kendala 10+ perangkat, serta pengecekan rutin 25+ item inventaris IT.",
+      "Selama setahun menjadi Dukungan Teknis di Universitas Gunadarma: menyiapkan perangkat untuk lebih dari 110 kegiatan kampus, menyelesaikan kendala 10+ perangkat, serta pengecekan dan pencatatan rutin 25+ item inventaris IT.",
     proof: ["110+ Kegiatan Kampus", "10+ Perangkat Ditangani", "25+ Item Inventaris IT", "Setup & Troubleshooting"],
     mailSubject: "Peluang IT / Application Support — Yugi Indra Prakasa",
   },
   {
     key: "design",
     label: "Visual Report",
-    headline: "Data korporat yang padat, ditata menjadi laporan yang nyaman dibaca.",
+    headline: "Menyusun Sustainability Report, Annual Report, dan materi presentasi korporat.",
     summary:
-      "Magang Desain Grafis di PT Surveyor Indonesia (Persero) mengolah informasi terstruktur ke dalam layout Sustainability Report, Annual Report, dan materi presentasi menggunakan Figma, Photoshop, Affinity Designer, dan Canva.",
+      "Magang Desain Grafis di PT Surveyor Indonesia (Persero), mengolah informasi korporat terstruktur menjadi layout laporan tahunan, laporan keberlanjutan, dan presentasi dengan Figma, Adobe Photoshop, Affinity Designer, dan Canva.",
     proof: ["PT Surveyor Indonesia", "Sustainability & Annual Report", "Figma · Photoshop", "Affinity Designer · Canva"],
     mailSubject: "Peluang Desain & Visual Reporting — Yugi Indra Prakasa",
   },
@@ -84,7 +84,7 @@ export function RecruiterLens() {
       {/* Recruiter Lens Switcher */}
       <div className="lens-panel">
         <div className="lens-header">
-          <span className="lens-kicker">Pilih kacamata rekruter</span>
+          <span className="lens-kicker">Lihat sesuai posisi</span>
           <div className="lens-tabs" role="tablist" aria-label="Pilih fokus peran">
             {LENSES.map((item) => (
               <button
