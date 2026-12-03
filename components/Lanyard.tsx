@@ -45,7 +45,7 @@ const RAISED = "#eef3fb"
 
 const GRAVITY: [number, number, number] = [0, -40, 0]
 const CAMERA_CONFIG = { position: [0, 0, 11.8] as [number, number, number], fov: 25 }
-const DPR_RANGE: [number, number] = [1, 1.5]
+const DPR_RANGE: [number, number] = [1, 1.25]
 const GL_CONFIG = { alpha: true, antialias: true, powerPreference: "high-performance" as const }
 const CANVAS_STYLE = { touchAction: "pan-y" as const }
 
@@ -451,6 +451,7 @@ const Lanyard = memo(function Lanyard({ className }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [reduced, setReduced] = useState(false)
   const [inView, setInView] = useState(true)
+  const [scrolling, setScrolling] = useState(false)
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -471,10 +472,27 @@ const Lanyard = memo(function Lanyard({ className }: { className?: string }) {
     return () => io.disconnect()
   }, [])
 
+  // Pause WebGL/Rapier while the user is actively scrolling so scroll stays 60-120fps
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null
+    const onScroll = () => {
+      setScrolling((prev) => (prev ? prev : true))
+      if (timer) clearTimeout(timer)
+      timer = setTimeout(() => setScrolling(false), 180)
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      if (timer) clearTimeout(timer)
+    }
+  }, [])
+
+  const active = inView && !scrolling
+
   return (
     <div ref={containerRef} className={className} aria-label="Kartu identitas Yugi Indra Prakasa, bisa digeser" role="img">
       <Canvas
-        frameloop={inView ? "always" : "never"}
+        frameloop={active ? "always" : "never"}
         camera={CAMERA_CONFIG}
         dpr={DPR_RANGE}
         gl={GL_CONFIG}
@@ -483,7 +501,7 @@ const Lanyard = memo(function Lanyard({ className }: { className?: string }) {
         <ambientLight intensity={1.15} />
         <directionalLight position={[2, 4, 6]} intensity={0.65} />
         <Suspense fallback={null}>
-          <Physics interpolate gravity={GRAVITY} timeStep={1 / 60} paused={reduced || !inView}>
+          <Physics interpolate gravity={GRAVITY} timeStep={1 / 60} paused={reduced || !active}>
             <Band />
           </Physics>
           <Environment resolution={64} frames={1} blur={0.75}>

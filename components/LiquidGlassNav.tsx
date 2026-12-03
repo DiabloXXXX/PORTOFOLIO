@@ -64,22 +64,8 @@ export function LiquidGlassNav() {
 
   return (
     <>
-      {/* Subtle Apple Liquid Glass SVG lens filter (scoped only to the floating nav rim) */}
-      <svg className="liquid-svg-defs" aria-hidden="true">
-        <defs>
-          <filter id="liquid-glass-lens" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="3" result="noise" />
-            <feGaussianBlur in="noise" stdDeviation="2" result="softNoise" />
-            <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="4" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </defs>
-      </svg>
-
       <header className="lg-nav-wrap">
         <nav className="lg-nav" aria-label="Main navigation">
-          {/* Specular liquid glass rim layer */}
-          <span className="lg-nav-rim" aria-hidden="true" />
-
           <a href="#top" className="lg-brand" onClick={() => setActiveId("top")}>
             <span className="lg-brand-mark" aria-hidden="true">Y</span>
             <span className="lg-brand-name">Yugi</span>
