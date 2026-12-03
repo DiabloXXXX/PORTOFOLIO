@@ -65,7 +65,7 @@ export function ProjectsSection() {
           </button>
         </div>
       ) : (
-        <div className="projects-layout">
+        <div className="ed-projects-list">
           {filtered.map((project, i) => (
             <ProjectCard
               key={project.id}

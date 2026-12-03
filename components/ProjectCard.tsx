@@ -21,9 +21,6 @@ export function ProjectPreview({ project }: { project: Project }) {
           decoding="async"
           className="project-preview-img"
         />
-        <span className="plate-stamp" aria-hidden="true">
-          {project.plate}
-        </span>
       </div>
     )
   }
@@ -37,33 +34,85 @@ export function ProjectPreview({ project }: { project: Project }) {
 }
 
 export function ProjectCard({ project, index, featured = false, onClick }: ProjectCardProps) {
+  const num = String(index).padStart(2, "0")
+
+  if (featured) {
+    return (
+      <button
+        type="button"
+        className="ed-feature"
+        onClick={onClick}
+        aria-label={`Baca studi kasus ${project.title}`}
+      >
+        <figure className="ed-feature-media">
+          <div className="ed-frame">
+            <img
+              src={project.image}
+              alt={project.imageAlt ?? ""}
+              loading="lazy"
+              decoding="async"
+              className="ed-img"
+            />
+          </div>
+          <figcaption className="ed-caption">
+            <span>{project.plate}</span>
+            <span>{project.period}</span>
+          </figcaption>
+        </figure>
+
+        <div className="ed-feature-body">
+          <div className="ed-kicker">
+            <span>{project.tag}</span>
+            <span aria-hidden="true">·</span>
+            <span>{project.role}</span>
+          </div>
+          <h3 className="ed-feature-title">{project.title}</h3>
+          <p className="ed-outcome">{project.outcome}</p>
+          <p className="ed-excerpt">{project.description}</p>
+          <div className="ed-feature-foot">
+            <span className="ed-stack">{project.techStack.slice(0, 5).join(" · ")}</span>
+            <span className="ed-read">
+              Baca studi kasus <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+          </div>
+        </div>
+      </button>
+    )
+  }
+
   return (
     <button
       type="button"
-      className={`project-card ${featured ? "is-featured" : ""}`}
+      className="ed-row"
       onClick={onClick}
-      aria-label={`Detail proyek ${project.title}`}
+      aria-label={`Baca detail ${project.title}`}
     >
-      <ProjectPreview project={project} />
-      <div className="project-info">
-        <div className="project-meta-row">
-          <span className="project-tag">{project.tag}</span>
-          <span className="project-num">{String(index).padStart(2, "0")}</span>
-        </div>
-        <h3 className="project-title">{project.title}</h3>
-        <p className="project-outcome">{project.outcome}</p>
-        <p className="project-role">{project.role} · {project.period}</p>
-        <div className="project-foot">
-          <div className="project-chips">
-            {project.techStack.slice(0, 3).map((t) => (
-              <span key={t} className="project-chip">
-                {t}
-              </span>
-            ))}
-          </div>
-          <span className="project-more">
-            Detail <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+      <div className="ed-row-index">
+        <span className="ed-num">{num}</span>
+        <span className="ed-period">{project.period}</span>
+      </div>
+
+      <div className="ed-row-body">
+        <span className="ed-kicker">{project.tag}</span>
+        <h3 className="ed-row-title">{project.title}</h3>
+        <p className="ed-outcome">{project.outcome}</p>
+        <div className="ed-row-meta">
+          <span className="ed-stack">{project.techStack.slice(0, 4).join(" · ")}</span>
+          <span className="ed-read">
+            Lihat detail <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
           </span>
+        </div>
+      </div>
+
+      <div className="ed-row-thumb">
+        <div className="ed-frame">
+          <img
+            src={project.image}
+            alt={project.imageAlt ?? ""}
+            loading="lazy"
+            decoding="async"
+            className="ed-img"
+          />
         </div>
       </div>
     </button>
