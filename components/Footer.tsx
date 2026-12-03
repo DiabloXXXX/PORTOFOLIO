@@ -1,56 +1,92 @@
 "use client"
 
+import { useEffect, useState } from "react"
+import { ArrowUpRight, Check, Copy, Link2, Mail, MapPin, MessageCircle } from "lucide-react"
+
+const EMAIL = "yugiindra40@gmail.com"
+
+function formatWib() {
+  return new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date())
+}
+
 export function Footer() {
-    return (
-        <footer id="contact">
-            <div className="footer-logo">
-                <p style={{ color: "var(--accent-retro)", fontSize: "0.8rem", marginBottom: "10px" }}>CONTACT_ME</p>
-                <h2>
-                    YUGI INDRA
-                    <br />
-                    PRAKASA
-                </h2>
-                <p className="footer-location">Cibinong, Kabupaten Bogor</p>
-            </div>
-            <div style={{ textAlign: "left" }}>
-                <div style={{ marginBottom: "20px", display: "flex", alignItems: "center", justifyContent: "flex-start", gap: "20px" }}>
-                    <a href="mailto:yugiindra40@gmail.com" className="footer-link">
-                        yugiindra40@gmail.com
-                    </a>
-                    <a href="https://wa.me/6289629749277" target="_blank" rel="noopener noreferrer" className="footer-icon-link" aria-label="WhatsApp">
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
-                        </svg>
-                    </a>
-                    <a href="https://linktr.ee/Iguyy" target="_blank" rel="noopener noreferrer" className="footer-icon-link" aria-label="Linktree">
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                        </svg>
-                    </a>
-                </div>
-                <p className="copyright">TEKNIK INFORMATIKA • UNIVERSITAS GUNADARMA • 2026©</p>
-            </div>
-        </footer>
-    )
+  const [copied, setCopied] = useState(false)
+  const [wibTime, setWibTime] = useState<string>("")
+
+  useEffect(() => {
+    setWibTime(formatWib())
+    const id = setInterval(() => setWibTime(formatWib()), 30000)
+    return () => clearInterval(id)
+  }, [])
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.location.href = `mailto:${EMAIL}`
+    }
+  }
+
+  return (
+    <footer id="contact" className="site-footer">
+      <div className="contact-band">
+        <div className="contact-copy">
+          <p className="contact-status">
+            <span className="status-dot" aria-hidden="true" /> Siap bergabung segera
+            {wibTime ? ` · ${wibTime} WIB` : ""}
+          </p>
+          <h2 className="contact-title">
+            Punya posisi yang tepat? <em>Mari mulai percakapan.</em>
+          </h2>
+          <p className="contact-location">
+            <MapPin size={15} strokeWidth={1.75} aria-hidden="true" /> Cibinong, Kabupaten Bogor, Jawa Barat
+          </p>
+          <div className="contact-actions">
+            <a href={`mailto:${EMAIL}`} className="btn btn-primary">
+              <Mail size={16} strokeWidth={1.75} aria-hidden="true" /> Tulis Email
+            </a>
+            <button type="button" onClick={copyEmail} className="btn btn-secondary">
+              {copied ? <Check size={16} strokeWidth={1.75} aria-hidden="true" /> : <Copy size={16} strokeWidth={1.75} aria-hidden="true" />}
+              {copied ? "Email disalin" : EMAIL}
+            </button>
+          </div>
+        </div>
+
+        <ul className="contact-list">
+          <li>
+            <a href="https://wa.me/6289629749277" target="_blank" rel="noopener noreferrer" className="contact-row">
+              <MessageCircle size={18} strokeWidth={1.75} className="contact-row-icon" aria-hidden="true" />
+              <span className="contact-row-text">
+                <strong>WhatsApp</strong>
+                <span>Chat langsung</span>
+              </span>
+              <ArrowUpRight size={16} strokeWidth={1.75} className="contact-row-arrow" aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href="https://linktr.ee/Iguyy" target="_blank" rel="noopener noreferrer" className="contact-row">
+              <Link2 size={18} strokeWidth={1.75} className="contact-row-icon" aria-hidden="true" />
+              <span className="contact-row-text">
+                <strong>Linktree</strong>
+                <span>linktr.ee/Iguyy</span>
+              </span>
+              <ArrowUpRight size={16} strokeWidth={1.75} className="contact-row-arrow" aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div className="footer-bottom">
+        <span>Dossier · S1 Teknik Informatika, Universitas Gunadarma</span>
+        <span>© 2026 Yugi Indra Prakasa</span>
+      </div>
+    </footer>
+  )
 }

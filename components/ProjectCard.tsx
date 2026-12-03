@@ -1,60 +1,71 @@
 "use client"
 
-import Image from "next/image"
+import { ArrowUpRight, Globe } from "lucide-react"
 import type { Project } from "@/lib/data"
 
 interface ProjectCardProps {
-    project: Project
-    onClick: () => void
+  project: Project
+  index: number
+  featured?: boolean
+  onClick: () => void
 }
 
-export function ProjectCard({ project, onClick }: ProjectCardProps) {
+export function ProjectPreview({ project }: { project: Project }) {
+  if (project.image) {
     return (
-        <div className="project-card" onClick={onClick} style={{ cursor: "pointer" }}>
-            <div className="window-header" style={{ background: "#333", color: "#fff" }}>
-                <span>{project.windowTitle}</span>
-                <div className="window-controls">
-                    <button className="window-btn" aria-label="Minimize">
-                        <span className="minimize-icon"></span>
-                    </button>
-                    <button className="window-btn" aria-label="Maximize">
-                        <span className="maximize-icon"></span>
-                    </button>
-                    <button className="window-btn window-close" aria-label="Close">
-                        <span className="close-icon"></span>
-                    </button>
-                </div>
-            </div>
-            {project.image ? (
-                <div className="project-preview-container">
-                    <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        style={{ objectFit: "cover" }}
-                    />
-                </div>
-            ) : project.liveUrl && project.embeddable !== false ? (
-                <div className="project-preview-container">
-                    <iframe
-                        src={project.liveUrl}
-                        title={project.title}
-                        loading="lazy"
-                        sandbox="allow-scripts allow-same-origin"
-                    />
-                </div>
-            ) : (
-                <div className="project-preview-placeholder">
-                    <span className="placeholder-icon">🔒</span>
-                    <span className="placeholder-text">PREVIEW_RESTRICTED</span>
-                </div>
-            )}
-            <div className="project-info">
-                <span className="project-tag">{project.tag}</span>
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-role">{project.role}</p>
-            </div>
-        </div>
+      <div className="project-preview-container">
+        <img
+          src={project.image}
+          alt={project.imageAlt ?? ""}
+          loading="lazy"
+          decoding="async"
+          className="project-preview-img"
+        />
+        <span className="plate-stamp" aria-hidden="true">
+          {project.plate}
+        </span>
+      </div>
     )
+  }
+
+  return (
+    <div className="project-preview-placeholder" aria-hidden="true">
+      <Globe size={18} strokeWidth={1.75} />
+      <span>{project.techStack.slice(0, 3).join(" · ")}</span>
+    </div>
+  )
+}
+
+export function ProjectCard({ project, index, featured = false, onClick }: ProjectCardProps) {
+  return (
+    <button
+      type="button"
+      className={`project-card ${featured ? "is-featured" : ""}`}
+      onClick={onClick}
+      aria-label={`Detail proyek ${project.title}`}
+    >
+      <ProjectPreview project={project} />
+      <div className="project-info">
+        <div className="project-meta-row">
+          <span className="project-tag">{project.tag}</span>
+          <span className="project-num">{String(index).padStart(2, "0")}</span>
+        </div>
+        <h3 className="project-title">{project.title}</h3>
+        <p className="project-outcome">{project.outcome}</p>
+        <p className="project-role">{project.role} · {project.period}</p>
+        <div className="project-foot">
+          <div className="project-chips">
+            {project.techStack.slice(0, 3).map((t) => (
+              <span key={t} className="project-chip">
+                {t}
+              </span>
+            ))}
+          </div>
+          <span className="project-more">
+            Detail <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+          </span>
+        </div>
+      </div>
+    </button>
+  )
 }
