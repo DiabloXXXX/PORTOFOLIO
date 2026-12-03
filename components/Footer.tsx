@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ArrowUpRight, Check, Copy, Link2, Mail, MapPin, MessageCircle } from "lucide-react"
+import { ArrowUpRight, Check, Copy, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react"
 
 const EMAIL = "yugiindra40@gmail.com"
 
@@ -71,11 +71,11 @@ export function Footer() {
             </a>
           </li>
           <li>
-            <a href="https://linktr.ee/Iguyy" target="_blank" rel="noopener noreferrer" className="contact-row">
-              <Link2 size={18} strokeWidth={1.75} className="contact-row-icon" aria-hidden="true" />
+            <a href="https://www.linkedin.com/in/yugind/" target="_blank" rel="noopener noreferrer" className="contact-row">
+              <Linkedin size={18} strokeWidth={1.75} className="contact-row-icon" aria-hidden="true" />
               <span className="contact-row-text">
-                <strong>Linktree</strong>
-                <span>linktr.ee/Iguyy</span>
+                <strong>LinkedIn</strong>
+                <span>linkedin.com/in/yugind</span>
               </span>
               <ArrowUpRight size={16} strokeWidth={1.75} className="contact-row-arrow" aria-hidden="true" />
             </a>
