@@ -151,8 +151,8 @@ const Lanyard = memo(function Lanyard({ className }: { className?: string }) {
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = state.current
     if (!s.dragging || e.pointerId !== s.pointerId) return
-    const nx = Math.max(-130, Math.min(130, e.clientX - s.grabOffsetX))
-    const ny = Math.max(-55, Math.min(95, e.clientY - s.grabOffsetY))
+    const nx = Math.max(-82, Math.min(82, e.clientX - s.grabOffsetX))
+    const ny = Math.max(-45, Math.min(72, e.clientY - s.grabOffsetY))
     s.vx = (nx - s.x) * 0.45
     s.vy = (ny - s.y) * 0.45
     s.x = nx

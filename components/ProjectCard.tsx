@@ -49,7 +49,7 @@ export function ProjectCard({ project, index, featured = false, onClick }: Proje
             <img
               src={project.image}
               alt={project.imageAlt ?? ""}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               className="ed-img"
             />
